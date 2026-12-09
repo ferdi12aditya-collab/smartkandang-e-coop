@@ -292,3 +292,64 @@ async def export_csv():
         media_type="text/csv",
         headers={"Content-Disposition": "attachment; filename=laporan_operasional_smartkandang.csv"}
     )
+import struct
+import zlib
+from fastapi import Response
+
+def _buat_ikon_png(ukuran: int) -> bytes:
+    tepi = ukuran // 4
+    batas = ukuran - tepi
+    baris_luar = b"\x00" + (b"\x05\x96\x69" * ukuran)
+    baris_tengah = (
+        b"\x00"
+        + (b"\x05\x96\x69" * tepi)
+        + (b"\xff\xff\xff" * (batas - tepi))
+        + (b"\x05\x96\x69" * tepi)
+    )
+    data_mentah = b"".join(
+        baris_tengah if tepi <= y < batas else baris_luar for y in range(ukuran)
+    )
+
+    def chunk(tipe: bytes, data: bytes) -> bytes:
+        return (
+            struct.pack(">I", len(data))
+            + tipe
+            + data
+            + struct.pack(">I", zlib.crc32(tipe + data) & 0xFFFFFFFF)
+        )
+
+    ihdr = struct.pack(">IIBBBBB", ukuran, ukuran, 8, 2, 0, 0, 0)
+    return (
+        b"\x89PNG\r\n\x1a\n"
+        + chunk(b"IHDR", ihdr)
+        + chunk(b"IDAT", zlib.compress(data_mentah))
+        + chunk(b"IEND", b"")
+    )
+
+@app.get("/icon-192.png")
+def pwa_icon_192():
+    return Response(content=_buat_ikon_png(192), media_type="image/png")
+
+@app.get("/icon-512.png")
+def pwa_icon_512():
+    return Response(content=_buat_ikon_png(512), media_type="image/png")
+
+@app.get("/manifest.json")
+def pwa_manifest():
+    return {
+        "name": "SmartKandang E-Coop",
+        "short_name": "SmartKandang",
+        "start_url": "/",
+        "display": "standalone",
+        "background_color": "#0f172a",
+        "theme_color": "#059669",
+        "icons": [
+            {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+            {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png"},
+        ],
+    }
+
+@app.get("/sw.js")
+def pwa_service_worker():
+    kode_sw = "self.addEventListener('fetch', function(event) {});"
+    return Response(content=kode_sw, media_type="application/javascript")
