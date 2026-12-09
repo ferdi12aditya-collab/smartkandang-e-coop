@@ -296,43 +296,15 @@ import struct
 import zlib
 from fastapi import Response
 
-def _buat_ikon_png(ukuran: int) -> bytes:
-    tepi = ukuran // 4
-    batas = ukuran - tepi
-    baris_luar = b"\x00" + (b"\x05\x96\x69" * ukuran)
-    baris_tengah = (
-        b"\x00"
-        + (b"\x05\x96\x69" * tepi)
-        + (b"\xff\xff\xff" * (batas - tepi))
-        + (b"\x05\x96\x69" * tepi)
-    )
-    data_mentah = b"".join(
-        baris_tengah if tepi <= y < batas else baris_luar for y in range(ukuran)
-    )
-
-    def chunk(tipe: bytes, data: bytes) -> bytes:
-        return (
-            struct.pack(">I", len(data))
-            + tipe
-            + data
-            + struct.pack(">I", zlib.crc32(tipe + data) & 0xFFFFFFFF)
-        )
-
-    ihdr = struct.pack(">IIBBBBB", ukuran, ukuran, 8, 2, 0, 0, 0)
-    return (
-        b"\x89PNG\r\n\x1a\n"
-        + chunk(b"IHDR", ihdr)
-        + chunk(b"IDAT", zlib.compress(data_mentah))
-        + chunk(b"IEND", b"")
-    )
+from fastapi.responses import FileResponse
 
 @app.get("/icon-192.png")
 def pwa_icon_192():
-    return Response(content=_buat_ikon_png(192), media_type="image/png")
+    return FileResponse("logo.png", media_type="image/png")
 
 @app.get("/icon-512.png")
 def pwa_icon_512():
-    return Response(content=_buat_ikon_png(512), media_type="image/png")
+    return FileResponse("logo.png", media_type="image/png")
 
 @app.get("/manifest.json")
 def pwa_manifest():
