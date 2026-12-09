@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SmartKandang E-Coop — Ketahanan Pangan & Energi Terbarukan</title>
+    <meta name="theme-color" content="#061C2E">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="SmartKandang">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                fontFamily: {
+                    sans: ['"Helvetica Neue"', 'Inter', 'Arial', 'sans-serif'],
+                    serif: ['"Helvetica Neue"', 'Inter', 'Arial', 'sans-serif'],
+                    mono: ['"Helvetica Neue"', 'Inter', 'Arial', 'sans-serif']
+                }
+            }
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        :root, html, body, div, span, h1, h2, h3, h4, h5, h6, p, a, small, strong,
+        label, input, button, select, textarea, option, canvas, * {
+            font-family: "Helvetica Neue", "Inter", Arial, sans-serif !important;
+        }
+        
+        body {
+            background-color: #1E293B;
+            color: #061C2E;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .phone-shell {
+            max-width: 412px;
+            min-height: 100vh;
+            background-color: #F4F6F9;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .navy-bg { background-color: #061C2E; }
+        .navy-text { color: #061C2E; }
+        .card-clean {
+            background-color: #FFFFFF;
+            border: 1px solid #DCE3EC;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(6, 28, 46, 0.04);
+        }
+        .glass-badge-light {
+            background: linear-gradient(135deg, rgba(255,255,255,0.96) 0%, rgba(236,253,245,0.94) 100%);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.85);
+            box-shadow: 0 8px 20px rgba(6, 28, 46, 0.22);
+        }
+        .glass-badge-dark {
+            background: linear-gradient(135deg, rgba(6,28,46,0.95) 0%, rgba(13,59,84,0.93) 100%);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            box-shadow: 0 8px 20px rgba(6, 28, 46, 0.28);
+        }
+        .nav-tab.active {
+            color: #061C2E;
+            font-weight: 700;
+        }
+        .nav-tab.active svg {
+            stroke: #061C2E;
+            stroke-width: 2.3;
+        }
+        .ir-filter {
+            filter: sepia(100%) hue-rotate(85deg) saturate(260%) contrast(120%) brightness(85%);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="phone-shell">
+
+        <!-- ========================================================= -->
+        <!-- 1. SCREEN: BRANDING / WELCOME (LOGO + MASKOT SAPI)        -->
+        <!-- ========================================================= -->
+        <section id="screen-branding" class="flex-1 flex flex-col justify-between bg-white">
+            <div class="navy-bg text-white pt-7 pb-9 px-5 rounded-b-[36px] relative overflow-hidden">
+                <div class="absolute -top-14 -right-14 w-48 h-48 rounded-full bg-teal-400/10"></div>
+                <div class="absolute top-24 -left-16 w-44 h-44 rounded-full bg-amber-400/10"></div>
+
+                <!-- Logo Utama SmartKandang -->
+                <div class="flex items-center justify-center gap-3 relative z-10">
+                    <div class="w-12 h-12 rounded-2xl bg-white p-1.5 shadow-md flex items-center justify-center">
+                        <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="handGrad" x1="10" y1="15" x2="80" y2="55" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#061C2E"/>
+                                    <stop offset="55%" stop-color="#0D9488"/>
+                                    <stop offset="100%" stop-color="#34D399"/>
+                                </linearGradient>
+                                <linearGradient id="leafGrad" x1="12" y1="45" x2="48" y2="90" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#059669"/>
+                                    <stop offset="100%" stop-color="#34D399"/>
+                                </linearGradient>
+                                <linearGradient id="arrowGrad" x1="45" y1="90" x2="88" y2="42" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#0D9488"/>
+                                    <stop offset="50%" stop-color="#F59E0B"/>
+                                    <stop offset="100%" stop-color="#FBBF24"/>
+                                </linearGradient>
+                            </defs>
+                            <path d="M14 54C11 35 24 14 48 12C63 11 76 18 82 25C84 28 81 31 78 30C71 26 62 24 53 25C62 26 72 29 77 33C79 35 76 38 73 37C65 34 56 32 48 33C55 35 62 37 66 40C68 42 65 45 62 44C54 41 44 40 36 42C30 44 22 50 14 54Z" fill="url(#handGrad)"/>
+                            <path d="M16 58C15 74 28 88 45 90C43 75 33 62 16 58Z" fill="url(#leafGrad)"/>
+                            <path d="M21 63C28 70 35 78 41 86" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M35 55L52 42L69 55" stroke="#061C2E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <rect x="40" y="62" width="6" height="14" rx="2" fill="#061C2E"/>
+                            <rect x="49" y="56" width="6" height="20" rx="2" fill="#0D9488"/>
+                            <rect x="58" y="50" width="6" height="26" rx="2" fill="#10B981"/>
+                            <path d="M49 90C67 89 81 76 83 56H90L79 41L67 56H74C72 70 62 82 49 90Z" fill="url(#arrowGrad)"/>
+                        </svg>
+                    </div>
+                    <div class="text-left">
+                        <h1 class="text-xl font-bold tracking-tight leading-none">SmartKandang</h1>
+                        <span class="text-[11px] text-emerald-300 font-medium">Ketahanan Pangan & Energi EBT</span>
+                    </div>
+                </div>
+
+                <!-- Maskot Sapi Bertopi Daun + 2 Kartu Mengambang -->
+                <div class="relative mt-5 mb-2 flex flex-col items-center z-10">
+                    <svg class="w-44 h-44 drop-shadow-xl" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="cowBody" cx="0.4" cy="0.35" r="0.65">
+                                <stop offset="0%" stop-color="#FFFFFF"/>
+                                <stop offset="100%" stop-color="#E2E8F0"/>
+                            </radialGradient>
+                            <linearGradient id="leafHat" x1="55" y1="15" x2="165" y2="75" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#34D399"/>
+                                <stop offset="55%" stop-color="#10B981"/>
+                                <stop offset="100%" stop-color="#047857"/>
+                            </linearGradient>
+                            <radialGradient id="snoutGrad" cx="0.5" cy="0.4" r="0.6">
+                                <stop offset="0%" stop-color="#FDE68A"/>
+                                <stop offset="100%" stop-color="#F59E0B"/>
+                            </radialGradient>
+                        </defs>
+
+                        <rect x="78" y="168" width="22" height="32" rx="11" fill="url(#cowBody)"/>
+                        <rect x="120" y="168" width="22" height="32" rx="11" fill="url(#cowBody)"/>
+                        <path d="M78 190H100V195C100 199 96 202 91 202H87C82 202 78 199 78 195V190Z" fill="#061C2E"/>
+                        <path d="M120 190H142V195C142 199 138 202 133 202H129C124 202 120 199 120 195V190Z" fill="#061C2E"/>
+                        <ellipse cx="110" cy="148" rx="38" ry="34" fill="url(#cowBody)"/>
+                        <path d="M132 132C142 134 146 146 140 155C133 162 125 152 127 142C128 136 129 132 132 132Z" fill="#061C2E"/>
+                        <ellipse cx="107" cy="151" rx="21" ry="22" fill="#FEF3C7"/>
+
+                        <path d="M75 135C60 128 50 116 48 104C46 96 54 92 59 98C63 103 68 112 78 118" fill="url(#cowBody)"/>
+                        <rect x="44" y="84" width="12" height="22" rx="6" fill="url(#cowBody)"/>
+                        <circle cx="53" cy="103" r="10" fill="url(#cowBody)"/>
+                        <path d="M44 90C44 86 47 84 50 84C53 84 56 86 56 90" stroke="#061C2E" stroke-width="2" stroke-linecap="round"/>
+
+                        <path d="M144 134C157 138 162 149 152 157C145 162 139 156 140 149" fill="url(#cowBody)"/>
+
+                        <ellipse cx="62" cy="76" rx="16" ry="9" transform="rotate(-22 62 76)" fill="#CBD5E1"/>
+                        <ellipse cx="63" cy="76" rx="10" ry="5" transform="rotate(-22 63 76)" fill="#FBBF24"/>
+                        <ellipse cx="158" cy="76" rx="16" ry="9" transform="rotate(22 158 76)" fill="#CBD5E1"/>
+                        <ellipse cx="157" cy="76" rx="10" ry="5" transform="rotate(22 157 76)" fill="#FBBF24"/>
+
+                        <rect x="64" y="42" width="92" height="82" rx="40" fill="url(#cowBody)"/>
+                        <ellipse cx="86" cy="76" rx="16" ry="18" fill="#061C2E"/>
+
+                        <path d="M54 54C62 24 98 14 136 22C156 26 168 42 172 56C154 50 138 56 125 50C112 58 94 56 80 50C68 56 60 55 54 54Z" fill="url(#leafHat)"/>
+                        <path d="M132 22C136 14 143 10 149 11" stroke="#34D399" stroke-width="4" stroke-linecap="round"/>
+                        <path d="M74 44C98 36 124 36 152 45" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+
+                        <circle cx="86" cy="77" r="9" fill="#FFFFFF"/>
+                        <circle cx="88" cy="77" r="6" fill="#061C2E"/>
+                        <circle cx="90" cy="74" r="2.5" fill="#FFFFFF"/>
+                        <path d="M124 78C129 71 139 71 144 78" stroke="#061C2E" stroke-width="4" stroke-linecap="round"/>
+
+                        <rect x="76" y="88" width="68" height="34" rx="17" fill="url(#snoutGrad)"/>
+                        <circle cx="96" cy="99" r="3.5" fill="#78350F"/>
+                        <circle cx="124" cy="99" r="3.5" fill="#78350F"/>
+                        <path d="M97 108C103 117 117 117 123 108Z" fill="#E11D48"/>
+                    </svg>
+
+                    <div class="glass-badge-light rounded-2xl px-3.5 py-2 flex items-center gap-2.5 self-start -mt-12 ml-1 z-20">
+                        <div class="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-xs shrink-0">
+                            IoT
+                        </div>
+                        <div class="text-left">
+                            <span class="text-[9px] font-bold text-emerald-700 block">Ketahanan Pangan</span>
+                            <span class="text-[11px] font-bold navy-text">Suhu & Gas NH₃ Terjaga</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-badge-dark rounded-2xl px-3.5 py-2 flex items-center gap-2.5 self-end -mt-2 mr-1 z-20">
+                        <div class="w-8 h-8 rounded-xl bg-amber-400/20 border border-amber-300/40 text-amber-300 flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        </div>
+                        <div class="text-left">
+                            <span class="text-[9px] font-semibold text-emerald-300 block">Energi Mandiri EBT</span>
+                            <span class="text-[11px] font-bold text-white">PLTS Surya & Biogas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="px-6 py-5 flex-1 flex flex-col justify-between text-center">
+                <div class="space-y-1.5">
+                    <h2 class="text-base font-bold navy-text">Kendali Cerdas Kandang Mandiri Energi</h2>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Pantau mikroklimat kandang secara otomatis dan kelola suplai daya terbarukan bersama asisten pintar SmartKandang.
+                    </p>
+                </div>
+
+                <div class="space-y-2.5 my-4">
+                    <button onclick="goScreen('screen-login')" class="w-full py-3.5 rounded-xl navy-bg hover:bg-[#0D314D] text-white text-xs font-bold shadow-md transition">
+                        Masuk ke Dashboard Operasional
+                    </button>
+                    <button onclick="goScreen('screen-signup')" class="w-full py-3 rounded-xl border-2 border-[#061C2E] navy-text text-xs font-bold hover:bg-slate-50 transition">
+                        Daftarkan Perangkat Node Baru
+                    </button>
+                </div>
+
+                <div class="pt-2 border-t border-slate-100">
+                    <button onclick="goScreen('screen-main')" class="text-xs font-semibold text-teal-700 hover:underline">
+                        Akses Cepat Operator Kandang #01 →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. SCREEN: SIGN UP & PAIRING NODE KANDANG                 -->
+        <!-- ========================================================= -->
+        <section id="screen-signup" class="hidden flex-1 flex flex-col justify-between p-6 bg-white">
+            <div>
+                <div class="flex items-center justify-between">
+                    <button onclick="goScreen('screen-branding')" class="w-9 h-9 rounded-full bg-slate-100 navy-text flex items-center justify-center font-bold">←</button>
+                    <span class="text-xs font-bold text-slate-400">KONFIGURASI NODE</span>
+                    <div class="w-9"></div>
+                </div>
+
+                <div class="mt-6">
+                    <h2 class="text-xl font-bold navy-text">Registrasi Unit Kandang</h2>
+                    <p class="text-xs text-slate-500 mt-1">Hubungkan modul mikrokontroler ESP32 dan inverter microgrid.</p>
+                </div>
+
+                <div class="space-y-3.5 mt-6">
+                    <div>
+                        <label class="text-[11px] font-bold navy-text block mb-1">Nama Unit / Peternak</label>
+                        <input id="input-farmer-name" type="text" value="Kandang Utama #01" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium focus:border-[#061C2E] focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="text-[11px] font-bold navy-text block mb-1">ID Perangkat Edge Node</label>
+                        <div class="flex gap-2">
+                            <input id="input-node-id" type="text" value="SK-NODE-01" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-bold navy-text">
+                            <button onclick="verifyNode()" class="px-3.5 py-2.5 rounded-xl bg-teal-600 text-white text-xs font-bold">
+                                Cek Koneksi
+                            </button>
+                        </div>
+                        <p id="node-verify-msg" class="text-[10px] text-emerald-600 font-semibold mt-1">✓ Perangkat siap menerima data telemetri HTTP/MQTT</p>
+                    </div>
+
+                    <div>
+                        <label class="text-[11px] font-bold navy-text block mb-1">Sumber Energi Terbarukan</label>
+                        <select class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium bg-white focus:outline-none">
+                            <option>Hybrid PLTS (3.2 kWp) + Digester Biogas</option>
+                            <option>PLTS Off-Grid Mandiri</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="completeOnboarding()" class="w-full py-3.5 rounded-xl navy-bg text-white text-xs font-bold shadow-md mt-6">
+                Simpan & Mulai Monitoring
+            </button>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. SCREEN: LOGIN                                          -->
+        <!-- ========================================================= -->
+        <section id="screen-login" class="hidden flex-1 flex flex-col justify-between p-6 bg-white">
+            <div>
+                <button onclick="goScreen('screen-branding')" class="w-9 h-9 rounded-full bg-slate-100 navy-text flex items-center justify-center font-bold">←</button>
+
+                <div class="mt-8 text-center">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-slate-50 border border-slate-200 p-2 flex items-center justify-center shadow-sm">
+                        <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+                            <path d="M14 54C11 35 24 14 48 12C63 11 76 18 82 25C84 28 81 31 78 30C71 26 62 24 53 25C62 26 72 29 77 33C79 35 76 38 73 37C65 34 56 32 48 33C55 35 62 37 66 40C68 42 65 45 62 44C54 41 44 40 36 42C30 44 22 50 14 54Z" fill="#061C2E"/>
+                            <path d="M16 58C15 74 28 88 45 90C43 75 33 62 16 58Z" fill="#10B981"/>
+                            <rect x="40" y="62" width="6" height="14" rx="2" fill="#061C2E"/>
+                            <rect x="49" y="56" width="6" height="20" rx="2" fill="#0D9488"/>
+                            <rect x="58" y="50" width="6" height="26" rx="2" fill="#10B981"/>
+                            <path d="M49 90C67 89 81 76 83 56H90L79 41L67 56H74C72 70 62 82 49 90Z" fill="#F59E0B"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-xl font-bold navy-text mt-4">Login Operator Kandang</h2>
+                    <p class="text-xs text-slate-500 mt-1">Masuk untuk mengelola parameter kandang dan suplai daya</p>
+                </div>
+
+                <div class="space-y-4 mt-8">
+                    <div>
+                        <label class="text-[11px] font-bold navy-text block mb-1">Email / ID Peternak</label>
+                        <input type="text" value="operator@smartkandang.id" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-xs font-medium focus:border-[#061C2E] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="text-[11px] font-bold navy-text block mb-1">Kata Sandi</label>
+                        <input type="password" value="••••••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-xs font-medium focus:border-[#061C2E] focus:outline-none">
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="goScreen('screen-main')" class="w-full py-3.5 rounded-xl navy-bg text-white text-xs font-bold shadow-md">
+                Masuk Sekarang
+            </button>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. SCREEN: MAIN DASHBOARD OPERASIONAL                     -->
+        <!-- ========================================================= -->
+        <section id="screen-main" class="hidden flex-1 flex flex-col">
+
+            <!-- HEADER APP (#061C2E) -->
+            <header class="navy-bg text-white px-5 pt-4 pb-6 rounded-b-[28px] shadow-md shrink-0">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-white p-1 flex items-center justify-center">
+                            <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+                                <path d="M14 54C11 35 24 14 48 12C63 11 76 18 82 25C84 28 81 31 78 30C71 26 62 24 53 25C62 26 72 29 77 33C79 35 76 38 73 37C65 34 56 32 48 33C55 35 62 37 66 40C68 42 65 45 62 44C54 41 44 40 36 42C30 44 22 50 14 54Z" fill="#061C2E"/>
+                                <path d="M16 58C15 74 28 88 45 90C43 75 33 62 16 58Z" fill="#10B981"/>
+                                <rect x="40" y="62" width="6" height="14" rx="2" fill="#061C2E"/>
+                                <rect x="49" y="56" width="6" height="20" rx="2" fill="#0D9488"/>
+                                <rect x="58" y="50" width="6" height="26" rx="2" fill="#10B981"/>
+                                <path d="M49 90C67 89 81 76 83 56H90L79 41L67 56H74C72 70 62 82 49 90Z" fill="#F59E0B"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 id="display-farmer-name" class="text-sm font-bold leading-none">Kandang Utama #01</h1>
+                            <span class="text-[10px] text-slate-300 block mt-1">Sinkronisasi: <span id="last-updated-time">--:--:--</span></span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <span id="badge-mode" class="px-2 py-0.5 text-[9px] font-bold rounded bg-white/15 text-cyan-200">
+                            AUTO
+                        </span>
+                        <span id="badge-status" class="px-2.5 py-1 text-[10px] font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                            AMAN
+                        </span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- KONTEN DINAMIS ANTAR TAB -->
+            <main class="flex-1 px-4 -mt-3 pb-24 space-y-4">
+
+                <!-- ===================================== -->
+                <!-- TAB A: BERANDA (MASKOT + RINGKASAN)   -->
+                <!-- ===================================== -->
+                <div id="tab-beranda" class="space-y-4">
+
+                    <div class="card-clean p-4">
+                        <div class="grid grid-cols-2 gap-3 divide-x divide-slate-100">
+                            <div class="flex flex-col items-center text-center pr-2">
+                                <span class="text-[11px] font-bold navy-text">Ketahanan Pangan</span>
+                                <span class="text-[10px] text-slate-400">Indeks Higienitas</span>
+                                <div class="relative w-20 h-20 my-2">
+                                    <canvas id="donutFood"></canvas>
+                                    <span id="gauge-food-txt" class="absolute inset-0 flex items-center justify-center text-sm font-bold navy-text">--%</span>
+                                </div>
+                                <span class="text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                                    Suhu <span id="b-temp">--</span>°C • NH₃ <span id="b-nh3">--</span>
+                                </span>
+                            </div>
+
+                            <div class="flex flex-col items-center text-center pl-2">
+                                <span class="text-[11px] font-bold navy-text">Energi Terbarukan</span>
+                                <span class="text-[10px] text-slate-400">Cadangan Baterai PLTS</span>
+                                <div class="relative w-20 h-20 my-2">
+                                    <canvas id="donutEnergy"></canvas>
+                                    <span id="gauge-energy-txt" class="absolute inset-0 flex items-center justify-center text-sm font-bold navy-text">--%</span>
+                                </div>
+                                <span id="b-source" class="text-[10px] font-semibold text-amber-800 bg-amber-50 px-2 py-0.5 rounded-full truncate max-w-[135px]">
+                                    --
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center gap-2.5 bg-slate-50/90 p-2.5 rounded-xl">
+                            <svg class="w-11 h-11 shrink-0" viewBox="0 0 220 220" fill="none">
+                                <ellipse cx="62" cy="76" rx="16" ry="9" transform="rotate(-22 62 76)" fill="#CBD5E1"/>
+                                <ellipse cx="158" cy="76" rx="16" ry="9" transform="rotate(22 158 76)" fill="#CBD5E1"/>
+                                <rect x="64" y="42" width="92" height="82" rx="40" fill="#FFFFFF" stroke="#DCE3EC" stroke-width="4"/>
+                                <ellipse cx="86" cy="76" rx="16" ry="18" fill="#061C2E"/>
+                                <path d="M54 54C62 24 98 14 136 22C156 26 168 42 172 56C154 50 138 56 125 50C112 58 94 56 80 50C68 56 60 55 54 54Z" fill="#10B981"/>
+                                <circle cx="86" cy="77" r="9" fill="#FFFFFF"/>
+                                <circle cx="88" cy="77" r="6" fill="#061C2E"/>
+                                <path d="M124 78C129 71 139 71 144 78" stroke="#061C2E" stroke-width="5" stroke-linecap="round"/>
+                                <rect x="76" y="88" width="68" height="34" rx="17" fill="#FBBF24"/>
+                                <path d="M97 108C103 117 117 117 123 108Z" fill="#E11D48"/>
+                            </svg>
+                            <div class="flex-1 min-w-0">
+                                <span class="text-[9px] font-bold uppercase tracking-wider text-teal-700 block">Asisten Kandang</span>
+                                <p id="decision-reason" class="text-[11px] text-slate-600 leading-snug">Menunggu pembacaan sensor...</p>
+                            </div>
+                            <span class="px-2 py-1 rounded navy-bg text-white text-[10px] font-bold shrink-0">
+                                Kipas <span id="b-fan">--%</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="card-clean p-4">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <h2 class="text-xs font-bold navy-text">Skema Aliran Daya & Zona Kandang</h2>
+                            <span class="text-[10px] text-teal-700 font-bold">+<span id="b-kwh">0.00</span> kWh</span>
+                        </div>
+
+                        <div class="bg-[#F8FAFC] border border-slate-200 rounded-xl p-3">
+                            <div class="grid grid-cols-3 items-center gap-2 text-center">
+                                <div class="space-y-2">
+                                    <div id="node-plts" class="p-2 rounded-lg border-2 border-emerald-500 bg-white text-[10px]">
+                                        <span class="font-bold block navy-text">PLTS Surya</span>
+                                        <span id="diag-soc" class="text-emerald-700 font-bold">--%</span>
+                                    </div>
+                                    <div id="node-biogas" class="p-2 rounded-lg border border-slate-300 bg-white text-[10px]">
+                                        <span class="font-bold block navy-text">Biogas</span>
+                                        <span id="diag-bio" class="text-slate-600 font-bold">-- kPa</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-col items-center justify-center">
+                                    <div class="w-full h-0.5 bg-[#061C2E] relative">
+                                        <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded navy-bg text-white text-[8px] font-bold">
+                                            ATS
+                                        </span>
+                                    </div>
+                                    <span class="text-[9px] text-slate-400 mt-3">Off-Grid Mandiri</span>
+                                </div>
+
+                                <div class="space-y-2">
+                                    <div class="p-2 rounded-lg navy-bg text-white text-[10px]">
+                                        <span class="font-bold block">Ventilasi</span>
+                                        <span id="diag-fan" class="text-cyan-300 font-bold">Kipas --%</span>
+                                    </div>
+                                    <div class="p-2 rounded-lg border border-slate-300 bg-white text-[10px]">
+                                        <span class="font-bold block navy-text">Silo Pakan</span>
+                                        <span id="diag-feed" class="navy-text font-bold">-- kg</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h2 class="text-xs font-bold navy-text mb-2.5 px-1">Menu Operasional</h2>
+
+                        <!-- Kartu Pintasan Live CCTV Kandang -->
+                        <button onclick="switchTab('cctv')" class="w-full card-clean p-3.5 mb-2.5 flex items-center justify-between text-left hover:border-[#061C2E] transition">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-xs font-bold navy-text">Live CCTV Kandang</span>
+                                        <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 text-[9px] font-bold">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-rose-600 animate-ping"></span> LIVE
+                                        </span>
+                                    </div>
+                                    <span class="text-[10px] text-slate-400">Pantau visual ternak, pakan & ventilasi</span>
+                                </div>
+                            </div>
+                            <span class="text-xs font-bold text-slate-400">→</span>
+                        </button>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button onclick="switchTab('pangan')" class="card-clean p-3.5 flex items-center gap-3 text-left hover:border-[#061C2E] transition">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold navy-text block">Iklim & Pangan</span>
+                                    <span class="text-[10px] text-slate-400">Sensor Suhu & NH₃</span>
+                                </div>
+                            </button>
+
+                            <button onclick="switchTab('energi')" class="card-clean p-3.5 flex items-center gap-3 text-left hover:border-[#061C2E] transition">
+                                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold navy-text block">Microgrid EBT</span>
+                                    <span class="text-[10px] text-slate-400">PLTS & Biogas</span>
+                                </div>
+                            </button>
+
+                            <button onclick="publishHarvest()" class="card-clean p-3.5 flex items-center gap-3 text-left hover:border-[#061C2E] transition">
+                                <div class="w-10 h-10 rounded-xl bg-[#061C2E]/10 navy-text flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"/></svg>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold navy-text block">QR Panen</span>
+                                    <span class="text-[10px] text-slate-400">Sertifikat Mutu</span>
+                                </div>
+                            </button>
+
+                            <button onclick="switchTab('kontrol')" class="card-clean p-3.5 flex items-center gap-3 text-left hover:border-[#061C2E] transition">
+                                <div class="w-10 h-10 rounded-xl bg-slate-100 navy-text flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-bold navy-text block">Kontrol & Log</span>
+                                    <span class="text-[10px] text-slate-400">Aktuator & Pakan</span>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===================================== -->
+                <!-- TAB B: KETAHANAN PANGAN & MIKROKLIMAT -->
+                <!-- ===================================== -->
+                <div id="tab-pangan" class="hidden space-y-4">
+                    <div class="card-clean p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <h2 class="text-xs font-bold navy-text uppercase tracking-wider">Monitoring Mikroklimat Kandang</h2>
+                            <span class="text-[10px] bg-slate-100 px-2 py-0.5 rounded text-slate-600">Filter MA (N=5)</span>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 text-center">
+                            <div class="p-3 rounded-xl bg-[#F4F6F9] border border-slate-200/80">
+                                <span class="text-[10px] text-slate-500 block">Suhu</span>
+                                <span id="p-temp" class="text-lg font-bold navy-text">--°C</span>
+                                <span class="text-[9px] text-slate-400 block">24–30°C</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-[#F4F6F9] border border-slate-200/80">
+                                <span class="text-[10px] text-slate-500 block">Amonia</span>
+                                <span id="p-nh3" class="text-lg font-bold navy-text">--</span>
+                                <span class="text-[9px] text-slate-400 block">&lt; 25 ppm</span>
+                            </div>
+                            <div class="p-3 rounded-xl bg-[#F4F6F9] border border-slate-200/80">
+                                <span class="text-[10px] text-slate-500 block">Kipas</span>
+                                <span id="p-fan" class="text-lg font-bold text-teal-700">--%</span>
+                                <span class="text-[9px] text-slate-400 block">PWM Output</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-clean p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xs font-bold navy-text">Tren Telemetri Suhu & Gas Amonia</h3>
+                            <div class="flex gap-2 text-[10px] text-slate-500">
+                                <span class="font-bold navy-text">● NH₃</span>
+                                <span class="font-bold text-amber-600">● Suhu</span>
+                            </div>
+                        </div>
+                        <div class="h-48">
+                            <canvas id="telemetryChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card-clean p-4 flex items-center justify-between gap-3">
+                        <div>
+                            <h3 class="text-xs font-bold navy-text">Sertifikasi Mutu Panen</h3>
+                            <p class="text-[11px] text-slate-500">Terbitkan kode QR ketertelusuran higienitas ternak.</p>
+                        </div>
+                        <button onclick="publishHarvest()" class="px-4 py-2.5 rounded-xl navy-bg text-white text-xs font-bold shrink-0">
+                            Buat QR
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ===================================== -->
+                <!-- TAB C: PEMANTAUAN CCTV KANDANG        -->
+                <!-- ===================================== -->
+                <div id="tab-cctv" class="hidden space-y-4">
+                    <div class="card-clean p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="text-xs font-bold navy-text uppercase tracking-wider">Pemantauan Visual CCTV</h2>
+                                <p class="text-[10px] text-slate-500">Pengawasan kondisi ternak & peralatan kandang</p>
+                            </div>
+                            <span id="cctv-conn-badge" class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-100 text-emerald-800">
+                                STREAM AKTIF
+                            </span>
+                        </div>
+
+                        <!-- Pilih Kamera & Sumber Stream -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <select id="cctv-cam-select" onchange="changeCctvCamera()" class="px-2.5 py-2 rounded-xl border border-slate-300 text-[11px] font-bold navy-text bg-white">
+                                <option value="CAM-01">CAM-01 • Area Ternak</option>
+                                <option value="CAM-02">CAM-02 • Ventilasi & PLTS</option>
+                            </select>
+                            <select id="cctv-mode-select" onchange="toggleCctvSource()" class="px-2.5 py-2 rounded-xl border border-slate-300 text-[11px] font-bold navy-text bg-white">
+                                <option value="SIM">Simulasi Live Cam</option>
+                                <option value="IP">IP Cam / ESP32-CAM</option>
+                            </select>
+                        </div>
+
+                        <!-- Input URL Kamera Nyata (Muncul saat mode IP Cam dipilih) -->
+                        <div id="cctv-ip-box" class="hidden space-y-1.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                            <label class="text-[10px] font-bold navy-text block">URL MJPEG Stream (ESP32-CAM / IP Webcam HP)</label>
+                            <div class="flex gap-1.5">
+                                <input id="cctv-stream-url" type="text" placeholder="http://192.168.18.20:81/stream" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 text-[11px] bg-white">
+                                <button onclick="connectIpStream()" class="px-3 py-1.5 rounded-lg navy-bg text-white text-[10px] font-bold">
+                                    Hubungkan
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Layar Video CCTV -->
+                        <div class="relative rounded-2xl overflow-hidden bg-[#061C2E] border border-slate-300 aspect-video shadow-inner">
+                            <!-- Overlay Header REC & Jam -->
+                            <div class="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between z-20 pointer-events-none">
+                                <div class="flex items-center gap-1.5 bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md text-white text-[10px] font-bold">
+                                    <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                                    <span id="cctv-hud-cam">REC • CAM-01</span>
+                                </div>
+                                <div class="bg-black/60 backdrop-blur-sm px-2 py-0.5 rounded-md text-emerald-300 text-[10px] font-bold" id="cctv-hud-clock">
+                                    --:--:--
+                                </div>
+                            </div>
+
+                            <!-- Canvas Simulasi Live Cam -->
+                            <canvas id="cctvCanvas" width="380" height="214" class="w-full h-full object-cover block"></canvas>
+
+                            <!-- Gambar Stream IP Camera / ESP32-CAM Nyata -->
+                            <img id="cctvStreamImg" alt="Live CCTV Stream" class="hidden w-full h-full object-cover" onerror="handleStreamError()">
+
+                            <!-- Overlay Telemetri Bawah -->
+                            <div class="absolute bottom-2 left-2.5 right-2.5 flex items-center justify-between bg-black/65 backdrop-blur-sm px-2.5 py-1 rounded-lg text-[10px] text-white z-20 pointer-events-none">
+                                <span>Suhu: <strong id="cctv-hud-temp" class="text-amber-300">--°C</strong> • NH₃: <strong id="cctv-hud-nh3" class="text-emerald-300">--</strong></span>
+                                <span>Kipas: <strong id="cctv-hud-fan" class="text-cyan-300">--%</strong></span>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Kontrol CCTV -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="takeCctvSnapshot()" class="py-2.5 rounded-xl navy-bg text-white text-xs font-bold flex items-center justify-center gap-1.5 active:scale-95 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                                Ambil Snapshot
+                            </button>
+                            <button id="btn-night-vision" onclick="toggleNightVision()" class="py-2.5 rounded-xl border border-slate-300 bg-slate-50 navy-text text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                                Mode Malam (IR)
+                            </button>
+                        </div>
+                        <p id="cctv-toast" class="hidden text-[11px] text-center font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 py-1.5 rounded-xl"></p>
+                    </div>
+
+                    <!-- Status Deteksi Visual Kandang -->
+                    <div class="card-clean p-4 space-y-2.5">
+                        <h3 class="text-xs font-bold navy-text uppercase tracking-wider">Analisis Visual & Keamanan</h3>
+                        <div class="grid grid-cols-2 gap-2.5 text-xs">
+                            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                                <span class="text-[10px] text-emerald-800 block">Aktivitas Ternak</span>
+                                <strong class="text-emerald-950 font-bold">Normal & Aktif</strong>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                <span class="text-[10px] text-slate-500 block">Akses Pintu Kandang</span>
+                                <strong class="navy-text font-bold">Terkunci Aman</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===================================== -->
+                <!-- TAB D: ENERGI TERBARUKAN (PLTS/BIOGAS)-->
+                <!-- ===================================== -->
+                <div id="tab-energi" class="hidden space-y-4">
+                    <div class="navy-bg text-white p-4 rounded-2xl">
+                        <span class="text-[10px] uppercase tracking-wider text-slate-300 font-semibold">Sumber Daya Aktif Saat Ini</span>
+                        <h2 id="e-source" class="text-base font-bold mt-1">--</h2>
+                        <p class="text-[11px] text-slate-300 mt-1">
+                            Pengalihan otomatis antara panel surya dan digester biogas menjaga kipas ventilasi tetap beroperasi tanpa listrik PLN.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="card-clean p-4">
+                            <span class="text-xs text-slate-500 block">Baterai PLTS (SOC)</span>
+                            <span id="e-soc" class="text-2xl font-bold navy-text mt-1 block">--%</span>
+                            <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mt-2">
+                                <div id="e-bar-soc" class="h-full bg-emerald-600 transition-all" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <div class="card-clean p-4">
+                            <span class="text-xs text-slate-500 block">Tekanan Biogas</span>
+                            <span id="e-biogas" class="text-2xl font-bold navy-text mt-1 block">-- <small class="text-xs font-normal text-slate-500">kPa</small></span>
+                            <span class="text-[10px] text-slate-500 mt-2 block">Digester Limbah Ternak</span>
+                        </div>
+                    </div>
+
+                    <div class="card-clean p-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-xs font-bold navy-text">Profil Beban Daya Kipas (%)</h3>
+                            <span class="text-xs font-bold text-teal-700"><span id="e-kwh">0.00</span> kWh Hemat</span>
+                        </div>
+                        <div class="h-44">
+                            <canvas id="fanBarChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===================================== -->
+                <!-- TAB E: KONTROL AKTUATOR & LOG RIWAYAT -->
+                <!-- ===================================== -->
+                <div id="tab-kontrol" class="hidden space-y-4">
+
+                    <div class="card-clean p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h2 class="text-xs font-bold navy-text uppercase tracking-wider">Kendali Aktuator Kandang</h2>
+                                <p class="text-[10px] text-slate-500">Atur mode otomatis sensor atau kendali manual</p>
+                            </div>
+                            <span id="ctrl-status-pill" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                                OTOMATIS
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="applyControl('AUTO')" class="py-2.5 rounded-xl border border-emerald-600 bg-emerald-50 text-emerald-900 text-xs font-bold">
+                                Mode Otomatis (IoT)
+                            </button>
+                            <button onclick="applyControl('MANUAL')" class="py-2.5 rounded-xl navy-bg text-white text-xs font-bold">
+                                Terapkan Manual
+                            </button>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-100 space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs font-semibold navy-text mb-1">
+                                    <span>Kecepatan Kipas Exhaust (PWM)</span>
+                                    <span id="slider-fan-val">50%</span>
+                                </div>
+                                <input id="slider-fan" type="range" min="0" max="100" step="5" value="50" oninput="document.getElementById('slider-fan-val').innerText = this.value + '%'" class="w-full accent-[#061C2E]">
+                            </div>
+
+                            <div>
+                                <label class="text-xs font-semibold navy-text block mb-1">Prioritas Sumber Daya Microgrid</label>
+                                <select id="select-power" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium bg-white">
+                                    <option value="PLTS SURYA UTAMA">PLTS Surya Utama</option>
+                                    <option value="GENERATOR BIOGAS">Generator Biogas</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-clean p-4 space-y-2.5">
+                        <h3 class="text-xs font-bold navy-text uppercase tracking-wider">Pencatatan Stok Pakan Silo</h3>
+                        <div class="flex gap-2">
+                            <input id="input-refill-kg" type="number" value="50" min="5" max="200" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold navy-text" placeholder="Jumlah (kg)">
+                            <button onclick="submitRefillFeed()" class="px-4 py-2 rounded-xl navy-bg text-white text-xs font-bold">
+                                + Tambah Stok
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card-clean p-4">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <h3 class="text-xs font-bold navy-text">Riwayat Aktivitas & Otomasi</h3>
+                            <a href="/api/export-csv" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 navy-text text-[10px] font-bold">
+                                Unduh CSV ↓
+                            </a>
+                        </div>
+                        <div id="tx-list" class="space-y-2 max-h-44 overflow-y-auto text-xs">
+                            <p class="text-slate-400 text-center py-3">Belum ada catatan aktivitas sistem.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+
+            <!-- BOTTOM NAVIGATION BAR (5 TAB) -->
+            <nav class="fixed bottom-0 left-0 right-0 max-w-[412px] mx-auto bg-white border-t border-slate-200 grid grid-cols-5 h-16 z-30">
+                <button id="btn-tab-beranda" onclick="switchTab('beranda')" class="nav-tab active flex flex-col items-center justify-center gap-1 text-slate-400 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    <span class="text-[10px]">Beranda</span>
+                </button>
+
+                <button id="btn-tab-pangan" onclick="switchTab('pangan')" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-400 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                    <span class="text-[10px]">Pangan</span>
+                </button>
+
+                <button id="btn-tab-cctv" onclick="switchTab('cctv')" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-400 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    <span class="text-[10px]">CCTV</span>
+                </button>
+
+                <button id="btn-tab-energi" onclick="switchTab('energi')" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-400 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    <span class="text-[10px]">Energi</span>
+                </button>
+
+                <button id="btn-tab-kontrol" onclick="switchTab('kontrol')" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-400 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                    <span class="text-[10px]">Kontrol</span>
+                </button>
+            </nav>
+
+        </section>
+
+    </div>
+
+    <!-- MODAL SERTIFIKAT KETERTELUSURAN QR -->
+    <div id="qr-modal" class="fixed inset-0 bg-[#061C2E]/80 hidden items-center justify-center p-4 z-50">
+        <div class="bg-white max-w-[340px] w-full rounded-3xl overflow-hidden shadow-2xl">
+            <div class="navy-bg p-4 text-white text-center">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-300">Sertifikat Ketertelusuran</span>
+                <h3 class="text-sm font-bold mt-0.5">Panen Aman & Ramah Energi</h3>
+                <p id="qr-batch-id" class="text-[11px] text-slate-300 mt-0.5">BATCH: --</p>
+            </div>
+            <div class="p-5 text-center">
+                <div class="inline-block p-3 bg-slate-100 rounded-2xl border border-slate-200 mb-3">
+                    <div id="qrcode"></div>
+                </div>
+                <div class="text-xs space-y-1.5 border border-slate-200 rounded-xl p-3 mb-4 text-left">
+                    <div class="flex justify-between"><span class="text-slate-500">Indeks Ketahanan Pangan:</span><strong id="qr-safety" class="navy-text">--%</strong></div>
+                    <div class="flex justify-between"><span class="text-slate-500">Energi Bersih Dihemat:</span><strong id="qr-kwh" class="text-teal-700">-- kWh</strong></div>
+                </div>
+                <button onclick="closeModal()" class="w-full py-2.5 rounded-full navy-bg text-white text-xs font-bold">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        Chart.defaults.font.family = '"Helvetica Neue", sans-serif';
+
+        let activeTab = 'beranda';
+        let liveTelemetry = { temp: 28.0, nh3: 10.5, fan: 35, soc: 80, biogas: 45 };
+        let isNightVision = false;
+        let fanBladeAngle = 0;
+
+        function goScreen(screenId) {
+            ['screen-branding', 'screen-signup', 'screen-login', 'screen-main'].forEach(id => {
+                document.getElementById(id).classList.toggle('hidden', id !== screenId);
+            });
+            window.scrollTo(0, 0);
+        }
+
+        function switchTab(tabName) {
+            activeTab = tabName;
+            ['beranda', 'pangan', 'cctv', 'energi', 'kontrol'].forEach(t => {
+                document.getElementById('tab-' + t).classList.toggle('hidden', t !== tabName);
+                document.getElementById('btn-tab-' + t).classList.toggle('active', t === tabName);
+            });
+        }
+
+        function verifyNode() {
+            const node = document.getElementById('input-node-id').value || 'SK-NODE-01';
+            document.getElementById('node-verify-msg').innerText = `✓ Perangkat ${node} terhubung ke endpoint /api/telemetry`;
+        }
+
+        function completeOnboarding() {
+            const farmerName = document.getElementById('input-farmer-name').value || 'Kandang Utama #01';
+            document.getElementById('display-farmer-name').innerText = farmerName;
+            goScreen('screen-main');
+        }
+
+        /* ================= LOGIKA PEMANTAUAN CCTV ================= */
+        function changeCctvCamera() {
+            const cam = document.getElementById('cctv-cam-select').value;
+            document.getElementById('cctv-hud-cam').innerText = `REC • ${cam}`;
+        }
+
+        function toggleCctvSource() {
+            const mode = document.getElementById('cctv-mode-select').value;
+            const ipBox = document.getElementById('cctv-ip-box');
+            const canvas = document.getElementById('cctvCanvas');
+            const img = document.getElementById('cctvStreamImg');
+
+            if (mode === 'IP') {
+                ipBox.classList.remove('hidden');
+                canvas.classList.add('hidden');
+                img.classList.remove('hidden');
+            } else {
+                ipBox.classList.add('hidden');
+                img.classList.add('hidden');
+                canvas.classList.remove('hidden');
+                document.getElementById('cctv-conn-badge').innerText = 'SIMULASI LIVE';
+                document.getElementById('cctv-conn-badge').className = 'px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-100 text-emerald-800';
+            }
+        }
+
+        function connectIpStream() {
+            const url = document.getElementById('cctv-stream-url').value.trim();
+            if (!url) {
+                showCctvToast('Masukkan URL stream kamera terlebih dahulu.');
+                return;
+            }
+            const img = document.getElementById('cctvStreamImg');
+            img.src = url;
+            document.getElementById('cctv-conn-badge').innerText = 'IP STREAM';
+            document.getElementById('cctv-conn-badge').className = 'px-2 py-0.5 rounded-full text-[9px] font-bold bg-cyan-100 text-cyan-800';
+            showCctvToast('Menghubungkan ke stream kamera...');
+        }
+
+        function handleStreamError() {
+            if (document.getElementById('cctv-mode-select').value === 'IP') {
+                document.getElementById('cctv-conn-badge').innerText = 'STREAM OFFLINE';
+                document.getElementById('cctv-conn-badge').className = 'px-2 py-0.5 rounded-full text-[9px] font-bold bg-rose-100 text-rose-800';
+                showCctvToast('Kamera IP belum merespons. Periksa IP atau kembali ke Simulasi.');
+            }
+        }
+
+        function toggleNightVision() {
+            isNightVision = !isNightVision;
+            const canvas = document.getElementById('cctvCanvas');
+            const img = document.getElementById('cctvStreamImg');
+            const btn = document.getElementById('btn-night-vision');
+
+            canvas.classList.toggle('ir-filter', isNightVision);
+            img.classList.toggle('ir-filter', isNightVision);
+
+            if (isNightVision) {
+                btn.className = 'py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition';
+            } else {
+                btn.className = 'py-2.5 rounded-xl border border-slate-300 bg-slate-50 navy-text text-xs font-bold flex items-center justify-center gap-1.5 transition';
+            }
+        }
+
+        function showCctvToast(msg) {
+            const el = document.getElementById('cctv-toast');
+            el.innerText = msg;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 3000);
+        }
+
+        function takeCctvSnapshot() {
+            const mode = document.getElementById('cctv-mode-select').value;
+            const cam = document.getElementById('cctv-cam-select').value;
+            const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
+
+            if (mode === 'SIM') {
+                const canvas = document.getElementById('cctvCanvas');
+                const link = document.createElement('a');
+                link.download = `SmartKandang_${cam}_${stamp}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showCctvToast(`Snapshot ${cam} berhasil diunduh.`);
+            } else {
+                showCctvToast(`Snapshot ${cam} dicatat pada ${new Date().toLocaleTimeString('id-ID')}.`);
+            }
+        }
+
+        function renderCctvSimulation(ts) {
+            const now = new Date();
+            const clockEl = document.getElementById('cctv-hud-clock');
+            if (clockEl) clockEl.innerText = now.toTimeString().split(' ')[0];
+
+            if (activeTab === 'cctv' && document.getElementById('cctv-mode-select').value === 'SIM') {
+                const canvas = document.getElementById('cctvCanvas');
+                const ctx = canvas.getContext('2d');
+                const w = canvas.width;
+                const h = canvas.height;
+                const cam = document.getElementById('cctv-cam-select').value;
+
+                // Latar ruang kandang
+                const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+                bgGrad.addColorStop(0, '#0F2942');
+                bgGrad.addColorStop(0.58, '#1B3B5A');
+                bgGrad.addColorStop(0.59, '#2A2520');
+                bgGrad.addColorStop(1, '#1C1917');
+                ctx.fillStyle = bgGrad;
+                ctx.fillRect(0, 0, w, h);
+
+                // Garis perspektif dinding & lantai kandang
+                ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(36, 28, w - 72, h - 75);
+                ctx.beginPath();
+                ctx.moveTo(0, 0); ctx.lineTo(36, 28);
+                ctx.moveTo(w, 0); ctx.lineTo(w - 36, 28);
+                ctx.moveTo(0, h); ctx.lineTo(36, h - 47);
+                ctx.moveTo(w, h); ctx.lineTo(w - 36, h - 47);
+                ctx.stroke();
+
+                if (cam === 'CAM-01') {
+                    // Palung Pakan
+                    ctx.fillStyle = '#0D9488';
+                    ctx.fillRect(52, 132, 110, 18);
+                    ctx.fillStyle = '#F59E0B';
+                    ctx.fillRect(56, 128, 102, 5);
+
+                    // Siluet Ternak Bergerak Halus + AI Bounding Box
+                    const shift1 = Math.sin(ts / 900) * 6;
+                    const shift2 = Math.cos(ts / 1100) * 5;
+
+                    // Ternak 1
+                    ctx.fillStyle = '#F8FAFC';
+                    ctx.beginPath();
+                    ctx.roundRect(88 + shift1, 102, 54, 34, 10);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(84 + shift1, 106, 11, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Bounding box AI 1
+                    ctx.strokeStyle = '#34D399';
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeRect(70 + shift1, 90, 78, 52);
+                    ctx.fillStyle = '#059669';
+                    ctx.fillRect(70 + shift1, 79, 64, 11);
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = 'bold 8px "Helvetica Neue", sans-serif';
+                    ctx.fillText('TERNAK #1 • 98%', 73 + shift1, 87);
+
+                    // Ternak 2
+                    ctx.fillStyle = '#E2E8F0';
+                    ctx.beginPath();
+                    ctx.roundRect(212 + shift2, 108, 58, 36, 10);
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.arc(208 + shift2, 112, 11, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Bounding box AI 2
+                    ctx.strokeStyle = '#34D399';
+                    ctx.strokeRect(194 + shift2, 96, 82, 54);
+                    ctx.fillStyle = '#059669';
+                    ctx.fillRect(194 + shift2, 85, 64, 11);
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillText('TERNAK #2 • 96%', 197 + shift2, 93);
+                } else {
+                    // CAM-02: Kipas Exhaust Berputar & Panel Kontrol PLTS
+                    const cx = 125, cy = 96, r = 34;
+                    ctx.fillStyle = '#0F172A';
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, r + 5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.strokeStyle = '#38BDF8';
+                    ctx.lineWidth = 2;
+                    ctx.stroke();
+
+                    // Baling-baling kipas berputar sesuai fan_speed_pct
+                    const speed = Math.max(0.02, (liveTelemetry.fan / 100) * 0.25);
+                    fanBladeAngle += speed;
+                    ctx.save();
+                    ctx.translate(cx, cy);
+                    ctx.rotate(fanBladeAngle);
+                    ctx.fillStyle = '#94A3B8';
+                    for (let i = 0; i < 4; i++) {
+                        ctx.rotate(Math.PI / 2);
+                        ctx.fillRect(-4, -r + 4, 8, r - 6);
+                    }
+                    ctx.restore();
+
+                    // Box Inverter PLTS
+                    ctx.fillStyle = '#1E293B';
+                    ctx.fillRect(215, 64, 96, 68);
+                    ctx.strokeStyle = '#10B981';
+                    ctx.strokeRect(215, 64, 96, 68);
+                    ctx.fillStyle = '#34D399';
+                    ctx.font = 'bold 9px "Helvetica Neue", sans-serif';
+                    ctx.fillText('PLTS INVERTER', 227, 82);
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.fillText(`SOC: ${liveTelemetry.soc}%`, 227, 100);
+                    ctx.fillText(`BIO: ${liveTelemetry.biogas} kPa`, 227, 116);
+                }
+
+                // Garis scanline CCTV tipis
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.03)';
+                for (let y = 0; y < h; y += 4) {
+                    ctx.fillRect(0, y, w, 1);
+                }
+            }
+            requestAnimationFrame(renderCctvSimulation);
+        }
+        requestAnimationFrame(renderCctvSimulation);
+
+        /* ================= GRAFIK & DASHBOARD DATA ================= */
+        const donutFood = new Chart(document.getElementById('donutFood').getContext('2d'), {
+            type: 'doughnut',
+            data: { datasets: [{ data: [100, 0], backgroundColor: ['#0D9488', '#E2E8F0'], borderWidth: 0, cutout: '75%' }] },
+            options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false }, tooltip: { enabled: false } } }
+        });
+
+        const donutEnergy = new Chart(document.getElementById('donutEnergy').getContext('2d'), {
+            type: 'doughnut',
+            data: { datasets: [{ data: [80, 20], backgroundColor: ['#061C2E', '#E2E8F0'], borderWidth: 0, cutout: '75%' }] },
+            options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false }, tooltip: { enabled: false } } }
+        });
+
+        const telemetryChart = new Chart(document.getElementById('telemetryChart').getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [
+                    { label: 'NH3', data: [], borderColor: '#061C2E', backgroundColor: 'rgba(6, 28, 46, 0.08)', fill: true, borderWidth: 2, tension: 0.3, pointRadius: 2 },
+                    { label: 'Suhu', data: [], borderColor: '#D97706', borderWidth: 2, tension: 0.3, pointRadius: 2 }
+                ]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, animation: false,
+                scales: {
+                    x: { ticks: { color: '#64748B', font: { size: 9, family: '"Helvetica Neue", sans-serif' }, maxTicksLimit: 5 }, grid: { display: false } },
+                    y: { ticks: { color: '#64748B', font: { size: 9, family: '"Helvetica Neue", sans-serif' } }, grid: { color: '#F1F5F9' } }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        const fanBarChart = new Chart(document.getElementById('fanBarChart').getContext('2d'), {
+            type: 'bar',
+            data: {
+                labels: [],
+                datasets: [{ data: [], backgroundColor: '#061C2E', borderRadius: 4, barPercentage: 0.55 }]
+            },
+            options: {
+                responsive: true, maintainAspectRatio: false, animation: false,
+                scales: {
+                    x: { ticks: { display: false }, grid: { display: false } },
+                    y: { min: 0, max: 100, ticks: { color: '#64748B', font: { size: 9, family: '"Helvetica Neue", sans-serif' }, stepSize: 50 }, grid: { color: '#F1F5F9' } }
+                },
+                plugins: { legend: { display: false } }
+            }
+        });
+
+        async function fetchDashboard() {
+            try {
+                const res = await fetch('/api/dashboard');
+                const data = await res.json();
+                if (!data.latest || Object.keys(data.latest).length === 0) return;
+
+                const d = data.latest;
+                liveTelemetry = {
+                    temp: d.temp_filtered,
+                    nh3: d.nh3_filtered,
+                    fan: d.fan_speed_pct,
+                    soc: d.soc_plts,
+                    biogas: d.biogas_kpa
+                };
+
+                const latestLog = data.history[data.history.length - 1];
+                const lastTime = latestLog ? latestLog.timestamp.split(' ')[1] : new Date().toTimeString().split(' ')[0];
+
+                document.getElementById('last-updated-time').innerText = lastTime;
+                document.getElementById('decision-reason').innerText = d.decision_reason;
+
+                const mode = data.override ? data.override.mode : 'AUTO';
+                document.getElementById('badge-mode').innerText = mode;
+                const pill = document.getElementById('ctrl-status-pill');
+                if (mode === 'MANUAL') {
+                    pill.innerText = 'MANUAL OVERRIDE';
+                    pill.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800';
+                } else {
+                    pill.innerText = 'OTOMATIS';
+                    pill.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800';
+                }
+
+                document.getElementById('gauge-food-txt').innerText = d.food_safety_score + '%';
+                document.getElementById('gauge-energy-txt').innerText = d.soc_plts + '%';
+                donutFood.data.datasets[0].data = [d.food_safety_score, Math.max(0, 100 - d.food_safety_score)];
+                donutFood.update();
+                donutEnergy.data.datasets[0].data = [d.soc_plts, Math.max(0, 100 - d.soc_plts)];
+                donutEnergy.update();
+
+                const kwhVal = Number(d.kwh_saved ?? d.energy_saved_kwh ?? d.saved_kwh ?? 0);
+                const kwhText = isNaN(kwhVal) ? '0.00' : kwhVal.toFixed(2);
+
+                document.getElementById('b-temp').innerText = d.temp_filtered;
+                document.getElementById('b-nh3').innerText = d.nh3_filtered;
+                document.getElementById('b-source').innerText = d.power_source;
+                document.getElementById('b-fan').innerText = d.fan_speed_pct + '%';
+                document.getElementById('b-kwh').innerText = kwhText;
+
+                // Update HUD CCTV
+                document.getElementById('cctv-hud-temp').innerText = d.temp_filtered + '°C';
+                document.getElementById('cctv-hud-nh3').innerText = d.nh3_filtered + ' ppm';
+                document.getElementById('cctv-hud-fan').innerText = d.fan_speed_pct + '%';
+
+                document.getElementById('diag-soc').innerText = d.soc_plts + '%';
+                document.getElementById('diag-bio').innerText = d.biogas_kpa + ' kPa';
+                document.getElementById('diag-fan').innerText = 'Kipas ' + d.fan_speed_pct + '%';
+                document.getElementById('diag-feed').innerText = d.feed_kg + ' kg';
+
+                const isBiogas = d.power_source.includes('BIOGAS');
+                document.getElementById('node-plts').className = isBiogas
+                    ? 'p-2 rounded-lg border border-slate-300 bg-white text-[10px] opacity-60'
+                    : 'p-2 rounded-lg border-2 border-emerald-500 bg-white text-[10px]';
+                document.getElementById('node-biogas').className = isBiogas
+                    ? 'p-2 rounded-lg border-2 border-amber-500 bg-amber-50 text-[10px]'
+                    : 'p-2 rounded-lg border border-slate-300 bg-white text-[10px]';
+
+                document.getElementById('p-temp').innerText = d.temp_filtered + '°C';
+                document.getElementById('p-nh3').innerText = d.nh3_filtered + ' ppm';
+                document.getElementById('p-fan').innerText = d.fan_speed_pct + '%';
+
+                document.getElementById('e-source').innerText = d.power_source;
+                document.getElementById('e-soc').innerText = d.soc_plts + '%';
+                document.getElementById('e-bar-soc').style.width = d.soc_plts + '%';
+                document.getElementById('e-biogas').innerText = d.biogas_kpa;
+                document.getElementById('e-kwh').innerText = kwhText;
+
+                const badge = document.getElementById('badge-status');
+                badge.innerText = d.status_level;
+                if (d.status_level === 'KRITIS') {
+                    badge.className = 'px-2.5 py-1 text-[10px] font-bold rounded-full bg-rose-500/25 text-rose-200 border border-rose-400/40';
+                } else if (d.status_level === 'WASPADA' || d.status_level === 'DINGIN') {
+                    badge.className = 'px-2.5 py-1 text-[10px] font-bold rounded-full bg-amber-500/25 text-amber-200 border border-amber-400/40';
+                } else {
+                    badge.className = 'px-2.5 py-1 text-[10px] font-bold rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+                }
+
+                const recentLogs = data.history.slice(-12);
+                telemetryChart.data.labels = recentLogs.map(i => i.timestamp.split(' ')[1]);
+                telemetryChart.data.datasets[0].data = recentLogs.map(i => i.nh3_filtered);
+                telemetryChart.data.datasets[1].data = recentLogs.map(i => i.temp_filtered);
+                telemetryChart.update();
+
+                fanBarChart.data.labels = recentLogs.map(i => i.timestamp.split(' ')[1]);
+                fanBarChart.data.datasets[0].data = recentLogs.map(i => i.fan_speed_pct);
+                fanBarChart.update();
+
+                if (data.transactions.length > 0) {
+                    document.getElementById('tx-list').innerHTML = data.transactions.map(tx => `
+                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="flex justify-between font-bold navy-text text-[10px]">
+                                <span>${tx.tx_type}</span>
+                                <span class="text-slate-400 font-normal">${tx.timestamp.split(' ')[1]}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600 mt-0.5">${tx.description}</p>
+                        </div>
+                    `).join('');
+                }
+            } catch (e) { console.error(e); }
+        }
+
+        async function applyControl(mode) {
+            const fanSpeed = parseInt(document.getElementById('slider-fan').value);
+            const powerSrc = document.getElementById('select-power').value;
+            await fetch('/api/control-override', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ mode: mode, fan_speed_pct: fanSpeed, power_source: powerSrc })
+            });
+            fetchDashboard();
+        }
+
+        async function submitRefillFeed() {
+            const kg = parseFloat(document.getElementById('input-refill-kg').value);
+            if (!kg || kg <= 0) return;
+            await fetch('/api/refill-feed', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ added_kg: kg })
+            });
+            fetchDashboard();
+        }
+
+        async function publishHarvest() {
+            let batchCode = 'SK-BATCH-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.floor(100 + Math.random() * 900);
+            let safetyScore = document.getElementById('gauge-food-txt').innerText.replace('%', '').trim() || '95';
+            let kwhVal = Number(document.getElementById('b-kwh').innerText) || 0;
+
+            try {
+                const res = await fetch('/api/publish-harvest', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.batch_code || data.batch_id) batchCode = data.batch_code || data.batch_id;
+                    if (data.food_safety_score !== undefined) safetyScore = data.food_safety_score;
+                    if (data.kwh_saved !== undefined || data.energy_saved_kwh !== undefined) {
+                        kwhVal = Number(data.kwh_saved ?? data.energy_saved_kwh);
+                    }
+                }
+            } catch (err) {
+                console.warn('Menggunakan data telemetri aktif untuk QR:', err);
+            }
+
+            const kwhSafe = isNaN(kwhVal) ? '0.00' : kwhVal.toFixed(2);
+            document.getElementById('qr-batch-id').innerText = `BATCH: ${batchCode}`;
+            document.getElementById('qr-safety').innerText = `${safetyScore}%`;
+            document.getElementById('qr-kwh').innerText = `${kwhSafe} kWh`;
+
+            const qrContainer = document.getElementById('qrcode');
+            qrContainer.innerHTML = '';
+            const verifyUrl = `https://smartkandang-ecoop.id/verify/${batchCode}?safety=${safetyScore}`;
+
+            if (typeof QRCode !== 'undefined') {
+                new QRCode(qrContainer, {
+                    text: verifyUrl,
+                    width: 140,
+                    height: 140,
+                    colorDark: '#061C2E',
+                    colorLight: '#F1F5F9'
+                });
+            } else {
+                qrContainer.innerHTML = `<img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=${encodeURIComponent(verifyUrl)}" alt="QR Panen" class="w-[140px] h-[140px] rounded-lg">`;
+            }
+
+            document.getElementById('qr-modal').classList.remove('hidden');
+            document.getElementById('qr-modal').classList.add('flex');
+            fetchDashboard();
+        }
+
+        function closeModal() {
+            document.getElementById('qr-modal').classList.add('hidden');
+            document.getElementById('qr-modal').classList.remove('flex');
+        }
+
+        setInterval(fetchDashboard, 2000);
+        fetchDashboard();
+    </script>
+</body>
+</html>
